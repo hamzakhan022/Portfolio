@@ -3,11 +3,41 @@
  */
 
 export const hero = {
-  label: 'Full-Stack Engineer · Islamabad · Working remotely with a UK firm',
-  headline: { before: 'I build business platforms ', emphasis: 'end to end', after: ', from requirements to production.' },
+  /** The problem, in one line. */
+  headline: { before: 'Hours of manual admin, turned into ', emphasis: 'minutes', after: '.' },
   subline:
-    'Reporting, accounting, POS and distribution systems for real businesses, plus the automation that runs them while nobody’s watching.',
+    'I’m Hamza, a full-stack engineer. I build the reporting, accounting, POS and distribution systems businesses run on, and the bots that do the repetitive parts unattended.',
+  /** The single before/after shown beside the headline. Links to its case study. */
+  story: {
+    label: 'Weekly flash report',
+    project: 'MCA Orbit',
+    slug: 'orbit',
+    before: 60,
+    after: 5,
+    unit: 'min',
+    caption: 'What used to be an hour of copy-paste every week is now a five-minute check.',
+  },
 };
+
+/** Tools shown in the scrolling strip under the numbers. */
+export const stackMarquee = [
+  'Next.js',
+  'React',
+  'TypeScript',
+  'Python',
+  'FastAPI',
+  'PostgreSQL',
+  'Prisma',
+  'Supabase',
+  'Playwright',
+  'Claude API',
+  'OpenAI',
+  'Gmail API',
+  'Tailwind',
+  'Vercel',
+  'IndexedDB',
+  'Service workers',
+];
 
 export interface ProofItem {
   /** Rendered as-is for screen readers and when JS is off. */
@@ -15,17 +45,13 @@ export interface ProofItem {
   countTo?: number;
   prefix?: string;
   suffix?: string;
-  /** For "60→5" style figures. */
-  from?: string;
-  to?: string;
   label: string;
 }
 
 export const proof: ProofItem[] = [
   { display: '20–25', label: 'companies run their weekly reporting on MCA Orbit' },
-  { display: '60→5', from: '60', to: '5', label: 'min to prepare a weekly flash report' },
   { display: '950+', countTo: 950, suffix: '+', label: 'supplier invoices delivered by my bots, each exactly once' },
-  { display: '1,000+', countTo: 1000, suffix: '+', label: 'automated tests across three platforms' },
+  { display: '1,000+', countTo: 1000, suffix: '+', label: 'automated tests across my three main platforms' },
 ];
 
 export const principles = [
@@ -35,7 +61,7 @@ export const principles = [
   },
   {
     title: 'Test before it ships',
-    body: 'Playwright and Jest suites cover the flows that touch money and deadlines. There are over 1,000 automated tests across my three main platforms.',
+    body: 'Playwright and Jest suites cover the flows that touch money and deadlines, so a release never depends on someone remembering to click through.',
   },
   {
     title: 'Numbers to the paisa',
@@ -43,7 +69,7 @@ export const principles = [
   },
   {
     title: 'Built to run unattended',
-    body: 'Bots and sync jobs are designed to crash, restart and carry on without doing anything twice. My invoice bots have delivered 950+ invoices, each exactly once.',
+    body: 'Bots and sync jobs are designed to crash, restart and carry on without doing anything twice. Nobody should have to babysit them.',
   },
 ];
 
@@ -59,13 +85,13 @@ export const experience: ExperienceItem[] = [
     when: '2024 – present',
     org: 'MCA Global',
     role: 'Full-Stack Engineer · remote, UK firm',
-    body: 'Sole developer of MCA Orbit, MCA Pro and mcaaudit; built the supplier-invoice bots and email invoice automation; redesigned the MCA International website.',
+    body: 'Sole developer of the firm’s internal platforms and automation, from first requirements conversation to production support.',
   },
   {
     when: '2025 – present',
     org: 'Freelance & own products',
     role: 'Founder and developer',
-    body: 'RestoCore (in pilot), the pharma distribution system (client build), and fbreinvoicing (launched, then closed).',
+    body: 'My own SaaS products and client builds, including RestoCore and the pharma distribution system.',
   },
   {
     when: '2024',

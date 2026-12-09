@@ -66,14 +66,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F6F3EC' },
-    { media: '(prefers-color-scheme: dark)', color: '#12110E' },
-  ],
+  themeColor: '#FAF5EE',
+  colorScheme: 'light',
 };
 
-/** Runs before first paint: marks JS as available and applies a saved theme choice. */
-const themeScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}})();`;
+/** Runs before first paint: marks JS as available so reveal animations can hide content until it scrolls in. */
+const jsFlagScript = `document.documentElement.classList.add('js');`;
 
 const personJsonLd = {
   '@context': 'https://schema.org',
@@ -97,13 +95,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: jsFlagScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c') }}
         />
       </head>
       <body>
+        <div className="preloader" aria-hidden="true">
+          <div className="preloader__inner">
+            <span className="preloader__name">
+              Hamza<em>.</em>
+            </span>
+            <span className="preloader__bar">
+              <i />
+            </span>
+          </div>
+        </div>
         <a className="skip-link" href="#main">
           Skip to content
         </a>

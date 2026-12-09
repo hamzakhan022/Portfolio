@@ -11,7 +11,7 @@ interface Props {
 }
 
 /** True when the screenshot file has been added to /public. Checked at build time. */
-function hasFile(src: string) {
+export function hasFile(src: string) {
   try {
     return fs.existsSync(path.join(process.cwd(), 'public', src));
   } catch {
@@ -22,6 +22,17 @@ function hasFile(src: string) {
 export function BrowserFrame({ shot, urlLabel, sizes, priority }: Props) {
   const exists = hasFile(shot.src);
   const fileName = shot.src.split('/').pop();
+
+  // Composed showcase images already contain their own browser windows, so skip the bar.
+  if (shot.showcase && exists) {
+    return (
+      <div className="frame frame--showcase">
+        <div className="frame__view">
+          <Image src={shot.src} alt={shot.alt} fill sizes={sizes} priority={priority} quality={90} />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="frame">

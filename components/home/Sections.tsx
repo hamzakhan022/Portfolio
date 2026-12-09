@@ -1,74 +1,152 @@
+import Image from 'next/image';
 import Link from 'next/link';
+import { Fragment, type CSSProperties } from 'react';
 import { BrowserFrame } from '@/components/BrowserFrame';
 import { CountUp } from '@/components/CountUp';
 import { SectionHead } from '@/components/SectionHead';
 import { StatusBadge } from '@/components/StatusBadge';
-import { experience, hero, principles, proof } from '@/content/home';
+import { experience, hero, principles, proof, stackMarquee } from '@/content/home';
 import { automation, caseStudies, moreWork } from '@/content/projects';
 import { site } from '@/content/site';
 import { testimonials } from '@/content/testimonials';
 
 export function Hero() {
+  const { story } = hero;
+  const storyShot = caseStudies.find((c) => c.slug === story.slug)?.screenshots.hero;
+  const afterPct = `${Math.round((story.after / story.before) * 100)}%`;
+  const words = hero.headline.before.trim().split(/\s+/);
+  const delay = (i: number) => ({ '--i': i }) as CSSProperties;
   return (
-    <section className="hero container" aria-labelledby="hero-title">
-      <div className="grid">
+    <section className="hero" aria-labelledby="hero-title" data-spotlight>
+      <div className="hero__bg" aria-hidden="true">
+        <span className="hero__blob" />
+        <span className="hero__spot" />
+      </div>
+      <div className="container hero__grid">
         <div className="hero__content">
-          <p className="label hero__label">{hero.label}</p>
           <h1 className="hero__title" id="hero-title">
-            {hero.headline.before}
-            <em>{hero.headline.emphasis}</em>
-            {hero.headline.after}
+            {words.map((w, i) => (
+              <Fragment key={`${w}-${i}`}>
+                <span className="w" style={delay(i + 1)}>
+                  {w}
+                </span>{' '}
+              </Fragment>
+            ))}
+            <span className="w" style={delay(words.length + 1)}>
+              <em>
+                {hero.headline.emphasis}
+                <svg className="scribble" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true">
+                  <path pathLength={1} d="M3 13 C 40 6, 80 5, 120 9 S 175 15, 197 7" />
+                </svg>
+              </em>
+              {hero.headline.after}
+            </span>
           </h1>
-          <p className="hero__sub">{hero.subline}</p>
-          <div className="hero__actions">
-            <a className="btn btn--solid" href="#work">
-              See my work
+          <p className="hero__sub rise" style={delay(words.length + 2)}>
+            {hero.subline}
+          </p>
+          <div className="hero__actions rise" style={delay(words.length + 3)}>
+            <a className="btn btn--glow" href="#work">
+              See the work <span aria-hidden="true">↓</span>
             </a>
-            <a className="btn btn--outline" href="#contact">
-              Get in touch
+            <a className="arrow-link" href="#contact">
+              Get in touch <span aria-hidden="true">→</span>
             </a>
           </div>
-          <p className="status">
-            <span className="dot" aria-hidden="true" />
+          <p className="status hero__status rise" style={delay(words.length + 4)}>
+            <span className="dot dot--pulse" aria-hidden="true" />
             {site.availability}
           </p>
         </div>
+
+        <div className="ticket-stage rise" style={delay(4)}>
+          {storyShot ? (
+            <div className="ticket-stage__shot" data-tilt="6" aria-hidden="true">
+              <Image src={storyShot.src} alt="" fill sizes="(min-width: 960px) 440px, 80vw" priority quality={80} />
+            </div>
+          ) : null}
+          <figure className="ticket" aria-labelledby="ticket-caption" data-tilt="14">
+            <span className="ticket__glare" aria-hidden="true" />
+            <div className="ticket__head ticket__layer">
+              <span className="label">{story.label}</span>
+              <span className="label ticket__project">{story.project}</span>
+            </div>
+            <dl className="ticket__rows">
+              <div className="ticket__row ticket__layer">
+                <dt className="label">Before</dt>
+                <dd>
+                  <span className="ticket__track" aria-hidden="true">
+                    <span className="ticket__bar ticket__bar--before" />
+                  </span>
+                  <span className="ticket__num ticket__num--before">
+                    {story.before} {story.unit}
+                  </span>
+                </dd>
+              </div>
+              <div className="ticket__row ticket__layer">
+                <dt className="label">After</dt>
+                <dd>
+                  <span className="ticket__track" aria-hidden="true">
+                    <span className="ticket__bar ticket__bar--after" style={{ '--w': afterPct } as CSSProperties} />
+                  </span>
+                  <span className="ticket__num ticket__num--after">
+                    {story.after} {story.unit}
+                  </span>
+                </dd>
+              </div>
+            </dl>
+            <figcaption className="ticket__caption ticket__layer" id="ticket-caption">
+              {story.caption}
+            </figcaption>
+            <Link className="arrow-link ticket__link ticket__layer" href={`/work/${story.slug}`}>
+              How I built it <span aria-hidden="true">→</span>
+            </Link>
+          </figure>
+          <span className="ticket-stage__shadow" aria-hidden="true" />
+        </div>
+      </div>
+      <div className="container">
+        <HeroStats />
       </div>
     </section>
   );
 }
 
-export function ProofBar() {
+/** Infinite strip of the tools I build with. Decorative: the same list is in each project's stack line. */
+export function StackMarquee() {
+  const row = (hidden: boolean) => (
+    <ul className="marquee__row" aria-hidden={hidden || undefined}>
+      {stackMarquee.map((t) => (
+        <li key={t}>{t}</li>
+      ))}
+    </ul>
+  );
   return (
-    <section className="proof" aria-label="Results in numbers">
-      <div className="container">
-        <ul className="proof__list">
-          {proof.map((item) => (
-            <li className="proof__item" key={item.label}>
-              <span className="proof__num">
-                {item.from && item.to ? (
-                  <>
-                    <span className="sr-only">{`From ${item.from} to ${item.to}`}</span>
-                    <span aria-hidden="true">
-                      {item.from}
-                      <span className="arrow">→</span>
-                      <span data-countup={item.to} data-from={item.from} data-decimals={0}>
-                        {item.to}
-                      </span>
-                    </span>
-                  </>
-                ) : item.countTo !== undefined ? (
-                  <CountUp to={item.countTo} prefix={item.prefix} suffix={item.suffix} />
-                ) : (
-                  item.display
-                )}
-              </span>
-              <span className="proof__label">{item.label}</span>
-            </li>
-          ))}
-        </ul>
+    <div className="marquee" aria-label="Tools I build with">
+      <div className="marquee__track">
+        {row(false)}
+        {row(true)}
       </div>
-    </section>
+    </div>
+  );
+}
+
+function HeroStats() {
+  return (
+    <ul className="hero-stats rise" aria-label="Results in numbers" style={{ '--i': 9 } as CSSProperties}>
+      {proof.map((item) => (
+        <li className="hero-stats__item" key={item.label}>
+          <span className="hero-stats__num">
+            {item.countTo !== undefined ? (
+              <CountUp to={item.countTo} prefix={item.prefix} suffix={item.suffix} />
+            ) : (
+              item.display
+            )}
+          </span>
+          <span className="hero-stats__label">{item.label}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -81,17 +159,20 @@ export function SelectedWork() {
           label="Selected work"
           id="work-title"
           title="Four business platforms I built end to end."
-          intro="Budgeting, practice management, restaurant POS and pharma distribution, each with its own case study covering the problem, the hard parts and the numbers."
+          intro="Each one has a case study: the problem, the hard parts and the numbers."
         />
         <ul className="cases">
           {caseStudies.map((c, i) => (
-            <li className="case-card reveal" key={c.slug}>
-              <BrowserFrame
-                shot={c.screenshots.hero}
-                urlLabel={c.urlLabel}
-                sizes="(min-width: 1340px) 640px, (min-width: 900px) 50vw, 100vw"
-                priority={i < 2}
-              />
+            <li className="case-card reveal" key={c.slug} style={{ '--i': i % 2 } as CSSProperties}>
+              <div className="tilt" data-tilt="8">
+                <BrowserFrame
+                  shot={c.screenshots.hero}
+                  urlLabel={c.urlLabel}
+                  sizes="(min-width: 1340px) 640px, (min-width: 900px) 50vw, 100vw"
+                  priority={i < 2}
+                />
+                <span className="tilt__glare" aria-hidden="true" />
+              </div>
               <div className="case-card__meta">
                 <StatusBadge status={c.status} />
                 <span className="label case-card__kind">{c.kind}</span>
@@ -123,8 +204,36 @@ export function Automation() {
           title="Bots and AI tools that take repetitive work off people’s desks."
         />
         <ul className="auto-grid">
-          {automation.map((a) => (
-            <li className="auto-card reveal" key={a.name}>
+          {automation.map((a, i) => (
+            <li className="auto-card reveal" key={a.name} data-tilt="5" style={{ '--i': i } as CSSProperties}>
+              <span className="tilt__glare" aria-hidden="true" />
+              {a.image ? (
+                <BrowserFrame shot={a.image} urlLabel={a.name} sizes="(min-width: 1340px) 420px, (min-width: 900px) 33vw, 100vw" />
+              ) : (
+                <div className="mail-flow" role="img" aria-label="Incoming supplier emails are sorted: invoices go to AutoEntry, statements and queries stay in the inbox">
+                  <p className="mail-flow__head label" aria-hidden="true">
+                    Inbox · today
+                  </p>
+                  <ul aria-hidden="true">
+                    <li>
+                      <span>Invoice INV-2291.pdf</span>
+                      <b className="mail-flow__go">→ AutoEntry</b>
+                    </li>
+                    <li>
+                      <span>Statement Nov.pdf</span>
+                      <b>kept</b>
+                    </li>
+                    <li>
+                      <span>Invoice 88412.pdf</span>
+                      <b className="mail-flow__go">→ AutoEntry</b>
+                    </li>
+                    <li>
+                      <span>Re: delivery query</span>
+                      <b>kept</b>
+                    </li>
+                  </ul>
+                </div>
+              )}
               <p className="label">{a.status}</p>
               <h3 className="auto-card__name">{a.name}</h3>
               <p className="auto-card__summary">{a.summary}</p>
@@ -171,6 +280,9 @@ export function MoreWork() {
                 </div>
               </div>
               <div className="ledger__aside">
+                {m.image ? (
+                  <BrowserFrame shot={m.image} urlLabel={m.name} sizes="(min-width: 1340px) 300px, (min-width: 900px) 25vw, 100vw" />
+                ) : null}
                 <p className="stack-line">{m.stack.join(' · ')}</p>
                 {m.link ? (
                   <p>
@@ -197,7 +309,7 @@ export function HowIWork() {
         <SectionHead index="04" label="How I work" id="approach-title" title="Four rules I build by." />
         <ol className="principles">
           {principles.map((p, i) => (
-            <li className="principle reveal" key={p.title}>
+            <li className="principle reveal" key={p.title} style={{ '--i': i } as CSSProperties}>
               <p className="principle__n" aria-hidden="true">
                 {String(i + 1).padStart(2, '0')}
               </p>
@@ -277,7 +389,7 @@ export function Contact() {
   if (site.calendly) rows.push({ label: 'Call', value: 'Book a 30-minute call', href: site.calendly, external: true });
 
   return (
-    <section className="section" id="contact" aria-labelledby="contact-title">
+    <section className="section contact" id="contact" aria-labelledby="contact-title" data-spotlight>
       <div className="container">
         <div className="grid section__head">
           <p className="label" aria-hidden="true">
@@ -291,7 +403,7 @@ export function Contact() {
               {site.email}
             </a>
             <p className="contact__note">
-              Based in {site.location}, {site.workSetup}. {site.availability}.
+              Based in {site.location}, {site.workSetup}.
             </p>
             <ul className="contact__links">
               {rows.map((r) => (

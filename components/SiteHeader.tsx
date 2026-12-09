@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { site } from '@/content/site';
 import { MobileNav } from './MobileNav';
 import { navItems } from './nav-items';
-import { ThemeToggle } from './ThemeToggle';
 
 export function SiteHeader() {
   return (
@@ -24,7 +23,6 @@ export function SiteHeader() {
           <a className="btn btn--outline btn--mono nav__cv" href={site.cv} download={site.cvDownloadName}>
             Download CV
           </a>
-          <ThemeToggle />
           <MobileNav />
         </div>
       </div>

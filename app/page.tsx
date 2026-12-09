@@ -5,8 +5,8 @@ import {
   Hero,
   HowIWork,
   MoreWork,
-  ProofBar,
   SelectedWork,
+  StackMarquee,
   Testimonials,
 } from '@/components/home/Sections';
 
@@ -14,7 +14,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <ProofBar />
+      <StackMarquee />
       <SelectedWork />
       <Automation />
       <MoreWork />

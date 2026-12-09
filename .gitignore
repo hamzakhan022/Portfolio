@@ -12,3 +12,9 @@ next-env.d.ts
 
 # Source CVs stay local; only public/cv.pdf is published
 *.docx
+
+# Original full-size showcase exports (web copies live in public/work/)
+/project images/
+
+# Verification builds
+/.next-verify/

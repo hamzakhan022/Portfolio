@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { BrowserFrame } from '@/components/BrowserFrame';
+import { BrowserFrame, hasFile } from '@/components/BrowserFrame';
 import { ArchitectureDiagram } from '@/components/case/ArchitectureDiagram';
 import { formatNumber } from '@/components/CountUp';
 import { StatusBadge } from '@/components/StatusBadge';
@@ -72,6 +72,8 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
   const c = caseStudies[index];
   const prev = caseStudies[(index - 1 + caseStudies.length) % caseStudies.length];
   const next = caseStudies[(index + 1) % caseStudies.length];
+  // Only show gallery shots that exist, so the live site never shows "coming soon" frames.
+  const gallery = c.screenshots.gallery.filter((s) => hasFile(s.src));
 
   const links = (
     <>
@@ -87,6 +89,11 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
       ))}
+      {c.status === 'client' ? (
+        <Link className="arrow-link" href="/#contact">
+          Ask about licensing <span aria-hidden="true">→</span>
+        </Link>
+      ) : null}
       {c.linkNote ? <p className="cs-linknote">{c.linkNote}</p> : null}
     </>
   );
@@ -124,7 +131,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
           </div>
           <div>
             <dt className="label">Stack</dt>
-            <dd className="mono">{c.facts.stack.join(' · ')}</dd>
+            <dd>{c.facts.stack.join(' · ')}</dd>
           </div>
           <div>
             <dt className="label">Scale</dt>
@@ -182,14 +189,16 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
                 <li key={f}>{f}</li>
               ))}
             </ul>
+            {gallery.length > 0 ? (
             <div className="gallery">
-              {c.screenshots.gallery.map((s) => (
+              {gallery.map((s) => (
                 <figure key={s.src}>
                   <BrowserFrame shot={s} urlLabel={c.urlLabel} sizes="(min-width: 1340px) 420px, (min-width: 700px) 33vw, 100vw" />
                   {s.caption ? <figcaption className="label">{s.caption}</figcaption> : null}
                 </figure>
               ))}
             </div>
+            ) : null}
           </div>
         </section>
 
@@ -228,21 +237,6 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
           <ArchitectureDiagram diagram={c.diagram} slug={c.slug} name={c.name} />
         </section>
 
-        <section className="grid block" aria-labelledby="links-title">
-          <h2 className="label" id="links-title">
-            Links
-          </h2>
-          <div className="block__body">
-            <div className="cs-links" style={{ marginTop: 0 }}>
-              {links}
-              {c.status === 'client' ? (
-                <Link className="arrow-link" href="/#contact">
-                  Ask about licensing <span aria-hidden="true">→</span>
-                </Link>
-              ) : null}
-            </div>
-          </div>
-        </section>
       </div>
 
       <nav className="container" aria-label="More case studies">
@@ -261,11 +255,6 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
           </Link>
         </div>
       </nav>
-      <div className="container" style={{ paddingBlock: 'var(--space-6) var(--space-7)' }}>
-        <Link className="arrow-link" href="/#work">
-          <span aria-hidden="true">←</span> Back to all work
-        </Link>
-      </div>
     </article>
   );
 }

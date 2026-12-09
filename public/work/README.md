@@ -1,5 +1,18 @@
 # Screenshots to take
 
+## Current images
+
+Each project currently uses one composed showcase image (`*-showcase.webp`, 2400 × 1500, made from the
+originals in `/project images`). These already contain their own browser windows, so they're marked
+`showcase: true` in `content/projects.ts` and are shown without the site's frame bar.
+
+Case-study gallery shots below are optional: a gallery only appears once at least one of its files exists.
+
+To add or replace a showcase: export at 16:10, convert to WebP around 2400 px wide, and update
+`src` and `alt` in `content/projects.ts`.
+
+---
+
 Drop each file into the folder shown, using the exact file name, then rebuild.
 The site checks for each file at build time. Until a file exists, a neutral
 placeholder is shown in its browser frame.

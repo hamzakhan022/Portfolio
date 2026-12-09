@@ -20,6 +20,8 @@ export interface Screenshot {
   src: string;
   alt: string;
   caption?: string;
+  /** A composed showcase image that already has its own browser frames: shown without the site's frame bar. */
+  showcase?: boolean;
 }
 
 export interface Metric {
@@ -201,8 +203,9 @@ export const caseStudies: CaseStudy[] = [
     ],
     screenshots: {
       hero: {
-        src: '/work/orbit/orbit-dashboard.png',
-        alt: 'MCA Orbit dashboard showing weekly sales, labour and gross-profit figures for a demo hospitality group',
+        src: '/work/orbit/orbit-showcase.webp',
+        alt: 'MCA Orbit dashboard with weekly sales, gross profit, labour and covers for a demo hospitality group, alongside the weekly flash report and the MCA Insights assistant',
+        showcase: true,
       },
       gallery: [
         {
@@ -321,8 +324,9 @@ export const caseStudies: CaseStudy[] = [
     linkNote: 'Internal tool — screenshots only.',
     screenshots: {
       hero: {
-        src: '/work/mca-pro/mcapro-dashboard.png',
-        alt: 'MCA Pro leadership dashboard showing upcoming deadlines and work by status',
+        src: '/work/mca-pro/mcapro-showcase.webp',
+        alt: 'MCA Pro dashboard with overdue and upcoming filings, a deadline heat map and team chat on a phone, using demo data',
+        showcase: true,
       },
       gallery: [
         {
@@ -446,8 +450,9 @@ export const caseStudies: CaseStudy[] = [
     linkNote: 'In pilot — screenshots only.',
     screenshots: {
       hero: {
-        src: '/work/restocore/restocore-till.png',
-        alt: 'RestoCore till screen with menu categories, an open order and payment buttons',
+        src: '/work/restocore/restocore-showcase.webp',
+        alt: 'RestoCore command centre, POS till with an open order, kitchen display tickets and the online ordering app for a demo restaurant',
+        showcase: true,
       },
       gallery: [
         {
@@ -557,8 +562,9 @@ export const caseStudies: CaseStudy[] = [
     linkNote: 'Client system — screenshots only. Available to license as a white-label setup.',
     screenshots: {
       hero: {
-        src: '/work/pharma-distribution/pharma-invoice.png',
-        alt: 'Pharma distribution system invoice screen showing MRP, trade price, discount, bonus units and tax per line',
+        src: '/work/pharma-distribution/noor-pharma-showcase.webp',
+        alt: 'Pharma distribution dashboard with today’s sales, recovery, overdue khata and expiring batches, a new-sale invoice with batch, expiry, bonus and trade price per line, and the salesman phone view',
+        showcase: true,
       },
       gallery: [
         {
@@ -596,6 +602,8 @@ export interface AutomationItem {
   figure: { value: string; countTo?: number; suffix?: string; label: string };
   details: string[];
   stack: string[];
+  /** Showcase image under /public. Cards without one show a small text diagram instead. */
+  image?: Screenshot;
 }
 
 export const automation: AutomationItem[] = [
@@ -611,6 +619,11 @@ export const automation: AutomationItem[] = [
       'Junior staff never see fixes (a three-layer safeguard). Admin feedback builds a training library. Prompt caching and per-user budget caps keep costs in check.',
     ],
     stack: ['Python', 'FastAPI', 'React 19', 'TypeScript', 'Claude API'],
+    image: {
+      src: '/work/mcaaudit/mcaaudit-showcase.webp',
+      alt: 'mcaaudit case review listing findings by severity with cell references, next to an assistant answering questions about the case',
+      showcase: true,
+    },
   },
   {
     name: 'Supplier Invoice RPA Suite',
@@ -623,6 +636,11 @@ export const automation: AutomationItem[] = [
       'Crash-safe state tracking, verified Gmail API sends, retries for pending invoices and self-healing browser profiles, scheduled with Windows Task Scheduler.',
     ],
     stack: ['Python', 'Playwright', 'Gmail API', 'Windows Task Scheduler'],
+    image: {
+      src: '/work/rpa-suite/rpa-suite-showcase.webp',
+      alt: 'Supplier invoice bot run log: portal login, three new invoices downloaded and hashed, sent through Gmail and verified, with zero duplicates',
+      showcase: true,
+    },
   },
   {
     name: 'Email invoice automation',
@@ -647,6 +665,7 @@ export interface MoreWorkItem {
   stack: string[];
   link?: ProjectLink;
   note?: string;
+  image?: Screenshot;
 }
 
 export const moreWork: MoreWorkItem[] = [
@@ -660,6 +679,25 @@ export const moreWork: MoreWorkItem[] = [
     stack: ['PHP', 'Vanilla JS', 'Flat-file CMS'],
     link: { label: 'View the final design', href: 'https://mca-website-nu.vercel.app/' },
     note: 'Going live on mcainternational.net',
+    image: {
+      src: '/work/mca-website/mca-website-showcase.webp',
+      alt: 'Main Course Associates website redesign: home page hero with an illustrated street of restaurants, hotels and bakeries, on desktop and mobile',
+      showcase: true,
+    },
+  },
+  {
+    when: '2026',
+    name: 'zarnahl',
+    body: [
+      'A direct-to-consumer storefront and operations dashboard for a Pakistani brand of single-origin honey, desi ghee, dry fruits and cold-pressed oils.',
+      'Animated product hero, a 24-product catalogue, COD and bank-transfer checkout, order risk scoring, batch traceability, inventory and expiry alerts, and a live admin dashboard.',
+    ],
+    stack: ['Next.js 16', 'React 19', 'Tailwind CSS 4', 'Prisma', 'PostgreSQL', 'Cloudflare Workers'],
+    image: {
+      src: '/work/zarnahl/zarnahl-showcase.webp',
+      alt: 'zarnahl storefront with an animated sidr honey hero, the mobile product page, and the admin dashboard showing recent orders and low stock',
+      showcase: true,
+    },
   },
   {
     when: '2025 – 2026',
