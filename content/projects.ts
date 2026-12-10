@@ -670,6 +670,21 @@ export interface MoreWorkItem {
 
 export const moreWork: MoreWorkItem[] = [
   {
+    when: '2026 · Live',
+    name: '0TO1 Financials',
+    body: [
+      'Website design and build for a finance partner that runs the finance function for asset-heavy and fast-scaling businesses.',
+      'A WebGL particle hero that forms the brand’s “1”, an animated bank-reconciliation panel, an interactive globe, service pages and a fully responsive mobile layout.',
+    ],
+    stack: ['Next.js', 'Three.js', 'WebGL', 'Motion design'],
+    link: { label: 'Visit 0to1financials.com', href: 'https://0to1financials.com' },
+    image: {
+      src: '/work/0to1-financials/0to1-financials-showcase.webp',
+      alt: '0TO1 Financials website: the “Your finance function, unlocked.” hero with a particle-built 1, the accounting services page with a bank reconciliation panel, and the mobile layout',
+      showcase: true,
+    },
+  },
+  {
     when: 'Pre-launch',
     name: 'MCA International website',
     body: [
