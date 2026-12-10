@@ -399,8 +399,13 @@ export function Contact() {
             <h2 className="contact__title" id="contact-title">
               Hiring, or have a process that should run itself? Let’s talk.
             </h2>
-            <a className="contact__email" href={`mailto:${site.email}`}>
-              {site.email}
+            <a
+              className="contact__email"
+              href={`mailto:${site.email}`}
+              style={{ '--chars': site.email.length } as CSSProperties}
+            >
+              {site.email.split('@')[0]}
+              <wbr />@{site.email.split('@')[1]}
             </a>
             <p className="contact__note">
               Based in {site.location}, {site.workSetup}.

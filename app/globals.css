@@ -1575,16 +1575,22 @@ main:has(> .hero:first-child) {
   max-width: 20ch;
 }
 
+/* The email sizes to its column, not the viewport, so it stays on one line at every width.
+   Mono glyphs are 0.6em wide; --chars is the address length, set in Sections.tsx. */
+.contact .section__heading {
+  container-type: inline-size;
+}
+
 .contact__email {
   display: inline-block;
   margin-top: var(--space-6);
   font-family: var(--font-mono);
   font-weight: 500;
-  font-size: clamp(1.05rem, 0.35rem + 4.3vw, 2.75rem);
+  font-size: clamp(0.95rem, calc(100cqi / (var(--chars, 26) * 0.6)), 2.75rem);
   letter-spacing: -0.02em;
   color: var(--accent-text);
   text-decoration: none;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   border-bottom: 1px solid currentColor;
   line-height: 1.3;
 }
